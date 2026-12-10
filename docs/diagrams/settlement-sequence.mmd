@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant Claim as Approved claim
+  participant Advance as Advance ledger
+  participant Settlement
+  participant Payroll
+  participant Audit
+  Claim->>Settlement: 1 final allowed amount
+  Settlement->>Advance: 2 read paid advance
+  Advance-->>Settlement: 3 paid advance amount
+  Settlement->>Settlement: 4 subtract once; payable = final allowed - advance
+  alt payable >= 0
+    Settlement->>Payroll: 5 reimburse payable
+  else payable < 0
+    Settlement->>Payroll: 6 schedule recovery under 25% salary cap
+    Payroll-->>Settlement: 7 installments and outstanding balance
+  end
+  Settlement->>Audit: 8 record settlement
+  Audit->>Audit: 9 reconcile ledger
+  Note over Settlement,Audit: Posted installments plus outstanding equal the recovery obligation.

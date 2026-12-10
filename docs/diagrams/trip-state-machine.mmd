@@ -1,0 +1,20 @@
+stateDiagram-v2
+  [*] --> REQUESTED
+  REQUESTED --> APPROVED: authorized approval
+  APPROVED --> ADVANCE_PAID: advance paid [BR-06]
+  ADVANCE_PAID --> TRAVELLED: travel completed
+  APPROVED --> TRAVELLED: no advance [CL-18 proposed]
+  TRAVELLED --> CLAIM_SUBMITTED: timely claim accepted
+  CLAIM_SUBMITTED --> CLAIM_APPROVED: required approvals
+  CLAIM_APPROVED --> SETTLED: settlement posted
+  SETTLED --> [*]
+  REQUESTED --> CANCELLED: cancel before travel [BR-11]
+  APPROVED --> CANCELLED: cancel before travel [BR-11]
+  ADVANCE_PAID --> CANCELLED: cancel before travel [BR-11]
+  TRAVELLED --> CLAIM_REJECTED: submission after day 30 [CL-11 proposed]
+  note right of CLAIM_REJECTED
+    Recovery and terminal state remain open in CL-11.
+  end note
+  note right of CANCELLED
+    Advance refund and closure remain open in CL-09/15/16.
+  end note

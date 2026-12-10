@@ -1,0 +1,109 @@
+erDiagram
+  %% Conceptual relationships, not a database requirement. Claim count is open (CL-23).
+  Department ||--o{ Employee : employs
+  City ||--o{ Employee : base_city
+  Employee ||--o{ TravelRequest : raises
+  City ||--o{ TravelRequest : origin
+  City ||--o{ TravelRequest : destination
+  TravelRequest ||--o| Advance : may_receive
+  TravelRequest ||--o{ ExpenseClaim : claims_CL23_provisional
+  TravelRequest ||--o{ Approval : requires
+  TravelRequest ||--o| Cancellation : may_have
+  TravelRequest ||--o{ TripExtension : may_have
+  TravelRequest ||--o{ AuditEvent : records
+  ExpenseClaim ||--o{ ExpenseLine : contains
+  ExpenseClaim ||--o| Settlement : settles_into
+  Settlement ||--o| SalaryRecovery : creates
+  SalaryRecovery ||--o{ RecoveryInstallment : schedules
+  Department {
+    string departmentId PK
+    string name
+  }
+  Employee {
+    string employeeId PK
+    string departmentId FK
+    string managerId FK
+    string baseCityId FK
+    string grade
+    decimal basicSalary
+  }
+  TravelRequest {
+    string tripId PK
+    string employeeId FK
+    string originCityId FK
+    string destinationCityId FK
+    datetime departure
+    datetime approvedReturn
+    string status
+    string mode
+  }
+  City {
+    string cityId PK
+    string name
+    string country
+    string cityClass
+  }
+  Advance {
+    string advanceId PK
+    string tripId FK
+    decimal amountPaid
+    string status
+  }
+  ExpenseClaim {
+    string claimId PK
+    string tripId FK
+    datetime submittedAt
+    string status
+  }
+  Approval {
+    string approvalId PK
+    string tripId FK
+    string role
+    string actor
+    datetime decidedAt
+  }
+  ExpenseLine {
+    string expenseId PK
+    string claimId FK
+    string category
+    date expenseDate
+    decimal claimedAmount
+    string evidence
+    decimal distance
+  }
+  Settlement {
+    string settlementId PK
+    string claimId FK
+    decimal finalAllowed
+    decimal advance
+    decimal payable
+    decimal recoveryAmount
+  }
+  SalaryRecovery {
+    string recoveryId PK
+    string settlementId FK
+    string installments
+    decimal outstandingBalance
+  }
+  RecoveryInstallment {
+    string installmentId PK
+    string recoveryId FK
+    date payrollMonth
+    decimal amount
+  }
+  Cancellation {
+    string cancellationId PK
+    string tripId FK
+    datetime cancelledAt
+  }
+  TripExtension {
+    string extensionId PK
+    string tripId FK
+    datetime revisedReturn
+  }
+  AuditEvent {
+    string eventId PK
+    string tripId FK
+    datetime occurredAt
+    string ruleId
+  }

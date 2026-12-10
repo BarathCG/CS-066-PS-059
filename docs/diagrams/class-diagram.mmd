@@ -1,0 +1,54 @@
+classDiagram
+  class Employee {
+    +EmployeeId id
+    +Grade grade
+    +Department department
+    +CityId baseCityId
+    +EmployeeId managerId
+    +Money monthlyBasicSalary
+  }
+  class TravelRequest {
+    +TripId id
+    +TripStatus status
+    +CityId originCityId
+    +CityId destinationCityId
+    +String purpose
+    +TravelMode mode
+    +ZonedDateTime departure
+    +ZonedDateTime approvedReturn
+    +transition(command, actor)
+  }
+  class ExpenseClaim {
+    +ClaimId id
+    +Instant submittedAt
+    +List~ExpenseLine~ lines
+  }
+  class ExpenseLine {
+    +ExpenseId id
+    +ExpenseCategory category
+    +Money claimed
+    +Evidence evidence
+    +LocalDate date
+    +Distance distance
+  }
+  class Policy {
+    <<service>>
+    +perDiem(grade, city)
+    +lodgingCap(grade, city)
+    +evaluate(line, context)
+  }
+  class Settlement {
+    +Money finalAllowed
+    +Money advance
+    +Money payable
+    +Money recovery
+  }
+  Employee "1" --> "0..*" TravelRequest : raises
+  TravelRequest "1" --> "0..*" ExpenseClaim : claims_CL23_provisional
+  ExpenseClaim "1" *-- "0..*" ExpenseLine : contains
+  ExpenseClaim "1" --> "0..1" Settlement : produces
+  Policy ..> ExpenseLine : evaluates
+  %% CL-23: multiple claims per trip are not yet confirmed policy.
+  %% Supporting types in the Word figure: City, DailyPerDiem, FxRate,
+  %% Approval, PolicyException, FinanceOverride, AuditEvent, Advance,
+  %% SalaryRecovery.

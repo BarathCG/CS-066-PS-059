@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor Employee
+  participant Adapter
+  participant Lifecycle
+  participant Policy
+  participant Approval
+  participant Audit
+  Employee->>Adapter: 1 submit claim
+  Adapter->>Adapter: 2 validate input
+  Adapter->>Lifecycle: 3 submitClaim(command)
+  Lifecycle->>Lifecycle: 4 guard state and actor
+  Lifecycle->>Policy: 5 evaluate(lines)
+  Policy->>Policy: 6 days, FX, caps and evidence
+  Policy-->>Lifecycle: 7 decisions, amounts and reasons
+  Lifecycle->>Approval: 8 authorize(role, amount)
+  Approval-->>Lifecycle: 9 approved / rejected
+  Lifecycle->>Audit: 10 record decision
+  Lifecycle-->>Employee: 11 claim result
+  Note over Lifecycle,Audit: Penalty clock and approval threshold basis await CL-10 to CL-13.

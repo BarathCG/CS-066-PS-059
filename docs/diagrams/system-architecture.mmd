@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph Interfaces[Interface adapters]
+    direction LR
+    Input[Official command file<br/>ordered input] --> Parser[Parser and validator<br/>syntax, fields, enums]
+    Reports[Statements and reports<br/>claim, department spend] <-- ReportAdapter[Report adapter<br/>output formatting]
+  end
+  subgraph Application[Application layer]
+    Coordinator[Command coordinator<br/>routes commands and orchestrates services]
+  end
+  subgraph Services[Domain services]
+    direction LR
+    Lifecycle[Lifecycle and authorization<br/>state guards, actors]
+    Finance[Policy and finance<br/>per-diem, caps, FX, penalty]
+    Approval[Approval and exceptions<br/>manager, department, finance]
+    Settlement[Settlement and recovery<br/>payable, installments]
+  end
+  subgraph Stores[Data stores - logical, in memory]
+    direction LR
+    Repositories[(Domain repositories<br/>employees, cities, trips, claims)]
+    Snapshots[(Policy and FX snapshots<br/>rate, cap and rule versions)]
+    Ledger[(Financial ledger and audit events<br/>append-only decision records)]
+  end
+  Parser --> Coordinator
+  Coordinator --> Lifecycle & Finance & Approval & Settlement
+  Lifecycle --> Repositories
+  Finance --> Snapshots
+  Approval --> Ledger
+  Settlement --> Ledger
+  Ledger -. read-only projection .-> ReportAdapter
+  ReportAdapter --> Reports
