@@ -1,19 +1,38 @@
-# Employee Travel and Per-Diem Claims Engine
+﻿# Employee Travel and Per-Diem Claims Engine
 
-**CS-066 | PS-059 | 6BTIOT | CHRIST (Deemed to be University) | 10 SECONDS**
+## Project Details
 
-Week 1 is a design baseline. No production Java implementation or official sample output is present. The official input format, expected outputs, and several rule interpretations remain pending. A deterministic Java 17 command-file processor is planned for Weeks 2-4, subject to team confirmation and explicit implementation approval.
+- Team ID: CS-066
+- Problem Statement: PS-059
+- Institution: CHRIST (Deemed to be University)
+- Class: 6BTIOT
+- Programme: 10 SECONDS Capstone Project
 
-## Navigate the design
+## Weekly Progress
 
-- [Primary editable Word design document](docs/design-document.docx), [matching submission PDF](docs/design-document.pdf), and [Markdown source](docs/design-document.md)
-- [Business-rule register](docs/business-rules.md), [clarification register](docs/clarification-register.md), and [decision log](docs/decision-log.md)
-- [Test plan](docs/test-plan.md), [traceability matrix](docs/requirements-traceability-matrix.md), and [roadmap](docs/implementation-roadmap.md)
-- [Module ownership](docs/module-ownership.md), [viva preparation](docs/viva-preparation.md), and [Word-aligned diagrams](docs/diagrams/) (PNG previews plus editable Mermaid source)
+| Week | Milestone | Status |
+|------|-----------|--------|
+| [Week 1](./Week-1/) | System Design and Documentation | Completed |
+| Week 2 | Core Implementation | Pending |
+| Week 3 | Business Rule Implementation | Pending |
+| Week 4 | Testing and Final Submission | Pending |
 
-## Status and use
+## Technology Stack
 
-All numeric policies in this baseline come from the supplied project brief. Items marked **Proposed** are implementation choices awaiting confirmation; items marked **Open** cannot safely be encoded as final behavior. This repository is intentionally documentation-only at the Week 1 gate. Review the clarification register before implementation. Do not treat the design examples as official sample outputs.
+- Java 17
+- Apache Maven
+- JUnit 5
+- Git and GitHub
 
-No repository history, tests, or member contributions are claimed. No remote push is performed.
+## Week 1 Deliverables
 
+- System Architecture
+- Domain Model and UML Diagrams
+- Business Rules
+- Design Document
+- Test Plan
+- Decision Log
+- Requirements Traceability Matrix
+- Implementation Roadmap
+
+[View Week 1 Documentation](./Week-1/README.md)
